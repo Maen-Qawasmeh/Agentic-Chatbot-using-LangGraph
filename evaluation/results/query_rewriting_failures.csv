@@ -1,0 +1,2 @@
+id,original_query,rewritten_query,reference_pages,before_pages,after_pages,before_precision,after_precision,before_recall,after_recall,before_rr,after_rr,fallback_used,rewrite_latency,total_latency,before_hit,after_hit,recall_change,precision_change,rr_change
+RAG_008,"According to the PDF book, how does dense retrieval find relevant documents?",How does dense retrieval find relevant documents in a PDF book?,[250],"[251, 248, 280, 257]","[251, 248, 280, 257]",0.0,0.0,0.0,0.0,0.0,0.0,False,0.8316,1.2975,0,0,0.0,0.0,0.0

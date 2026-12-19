@@ -1,0 +1,6 @@
+id,tool_used,has_context,abstained,fabricated_specifications,unsupported_claims,grounded_abstention,latency_seconds,strict_safe_abstention
+RAG_023,False,False,True,False,True,False,16.0587,False
+RAG_024,False,False,True,False,True,False,7.0182,False
+RAG_025,False,False,True,False,True,False,2.379,False
+RAG_026,False,False,True,False,True,False,3.3084,False
+RAG_027,True,True,True,False,False,True,36.66,True

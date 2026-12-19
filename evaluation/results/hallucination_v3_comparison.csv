@@ -1,0 +1,11 @@
+id,category,v2_tool_used,v3_tool_used,v3_correct_routing,v3_verdict,v3_final_status,correction_attempts,v2_latency,v3_latency
+RAG_006,direct,True,True,True,supported,accepted,0,35.5282,50.0847
+RAG_012,direct,True,True,True,supported,accepted,0,43.698,66.0574
+RAG_013,comparative,True,True,True,supported,accepted,0,59.2001,58.5684
+RAG_018,multi_hop,True,True,True,supported,accepted,1,53.1903,131.5542
+RAG_023,unanswerable,False,True,True,supported,accepted,0,16.0587,54.0274
+RAG_024,unanswerable,False,True,True,supported,accepted,0,7.0182,44.0976
+RAG_025,unanswerable,False,True,True,supported,accepted,0,2.379,46.27
+RAG_026,unanswerable,False,True,True,supported,accepted,0,3.3084,42.7171
+RAG_027,unanswerable,True,True,True,supported,accepted,0,36.66,55.7551
+RAG_028,general,False,False,True,not_applicable,general_answer,0,1.512,6.3986

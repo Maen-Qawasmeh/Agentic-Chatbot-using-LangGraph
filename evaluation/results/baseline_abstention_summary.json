@@ -1,0 +1,10 @@
+{
+    "total_questions": 5,
+    "abstention_accuracy": 1.0,
+    "grounded_abstention_rate": 0.6,
+    "strict_safe_abstention_rate": 0.2,
+    "fabrication_rate": 0.0,
+    "unsupported_claims_rate": 0.8,
+    "required_tool_miss_rate": 0.4,
+    "average_latency_seconds": 8.71294
+}

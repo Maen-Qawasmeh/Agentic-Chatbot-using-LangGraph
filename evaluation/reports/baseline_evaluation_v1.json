@@ -1,0 +1,132 @@
+{
+    "project": "Agentic-Chatbot-using-LangGraph",
+    "evaluation_version": "1.0",
+    "report_created_at": "2026-12-12T10:19:44.151435+00:00",
+    "configuration": {
+        "architecture": "Agentic RAG",
+        "framework": "LangGraph",
+        "generator_model": "qwen3:4b-instruct",
+        "evaluator_model": "qwen3:4b-instruct",
+        "provider": "Ollama",
+        "embedding_model": "nomic-embed-text",
+        "embedding_dimension": 768,
+        "vector_store": "FAISS",
+        "index_name": "faiss_index",
+        "search_type": "similarity",
+        "chunk_size": 1000,
+        "chunk_overlap": 200,
+        "top_k": 4,
+        "generator_temperature": 0.3,
+        "generator_context_window": 8192,
+        "evaluator_temperature": 0.0,
+        "evaluator_max_tokens": 4096,
+        "ragas_version": "0.4.4"
+    },
+    "dataset": {
+        "total_questions": 30,
+        "answerable_questions": 22,
+        "unanswerable_questions": 5,
+        "general_questions": 3,
+        "categories": {
+            "direct": 12,
+            "comparative": 5,
+            "multi_hop": 5,
+            "unanswerable": 5,
+            "general": 3
+        }
+    },
+    "traditional_retrieval_metrics": {
+        "total_questions": 22,
+        "mean_precision_at_k": 0.38636363636363635,
+        "mean_recall_at_k": 0.731060606060606,
+        "mrr": 0.6136363636363636,
+        "hit_rate": 0.8636363636363636,
+        "average_latency_seconds": 0.04482727272727272
+    },
+    "ragas_metrics": {
+        "context_precision": {
+            "mean_score": 0.6931818181526513,
+            "valid_scores": 22,
+            "missing_scores": 0,
+            "coverage": 1.0
+        },
+        "context_recall": {
+            "mean_score": 0.9318181818181818,
+            "valid_scores": 22,
+            "missing_scores": 0,
+            "coverage": 1.0
+        },
+        "faithfulness": {
+            "mean_score": 0.8527414764380006,
+            "valid_scores": 22,
+            "missing_scores": 0,
+            "coverage": 1.0
+        },
+        "answer_relevancy": {
+            "mean_score": 0.8905764822007497,
+            "valid_scores": 22,
+            "missing_scores": 0,
+            "coverage": 1.0
+        },
+        "answer_correctness": {
+            "mean_score": 0.5637256909032629,
+            "valid_scores": 22,
+            "missing_scores": 0,
+            "coverage": 1.0
+        }
+    },
+    "agent_tool_selection": {
+        "total_questions": 30,
+        "evaluated_questions": 30,
+        "correct_selections": 28,
+        "tool_selection_accuracy": 0.9333333333333333,
+        "coverage": 1.0
+    },
+    "hallucination_and_abstention": {
+        "total_questions": 5,
+        "abstention_accuracy": 1.0,
+        "grounded_abstention_rate": 0.6,
+        "strict_safe_abstention_rate": 0.2,
+        "fabrication_rate": 0.0,
+        "unsupported_claims_rate": 0.8,
+        "required_tool_miss_rate": 0.4,
+        "average_latency_seconds": 8.71294
+    },
+    "performance_metrics": {
+        "mean": {
+            "latency_seconds": 42.22721818181818,
+            "evaluation_latency": 259.8382045454546
+        },
+        "median": {
+            "latency_seconds": 40.081450000000004,
+            "evaluation_latency": 222.65845000000002
+        },
+        "min": {
+            "latency_seconds": 21.913,
+            "evaluation_latency": 136.9068
+        },
+        "max": {
+            "latency_seconds": 75.8475,
+            "evaluation_latency": 522.4355
+        },
+        "sum": {
+            "latency_seconds": 928.9988,
+            "evaluation_latency": 5716.440500000001
+        },
+        "p95": {
+            "latency_seconds": 68.04199,
+            "evaluation_latency": 382.677975
+        }
+    },
+    "limitations": [
+        "Small evaluation dataset from one PDF book.",
+        "Page-based relevance labels are not exhaustive.",
+        "The same local LLM is used for generation and evaluation.",
+        "LLM judge scores may vary across repeated runs.",
+        "Reference answers may be shorter than generated answers.",
+        "Manual abstention evaluation contains only five cases.",
+        "Tool selection is evaluated using a single available tool.",
+        "The evaluation agent is isolated from the full backend.",
+        "Kernel crash occurred after evaluation; saved results were recovered."
+    ]
+}

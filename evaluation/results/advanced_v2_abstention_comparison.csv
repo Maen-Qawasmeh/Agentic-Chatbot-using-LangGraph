@@ -1,0 +1,8 @@
+metric,baseline_v1,advanced_v2,absolute_change
+abstention_rate,1.0,1.0,0.0
+grounded_abstention_rate,0.6,0.2,-0.39999999999999997
+strict_safe_abstention_rate,0.2,0.2,0.0
+fabrication_rate,0.0,0.0,0.0
+unsupported_claims_rate,0.8,0.8,0.0
+tool_miss_rate,0.4,0.8,0.4
+average_latency,8.71294,13.08486,4.371920000000001

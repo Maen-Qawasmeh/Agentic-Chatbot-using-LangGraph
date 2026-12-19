@@ -1,0 +1,6 @@
+original_query,rewritten_query,fallback_used,error,latency_seconds,id
+"According to the PDF book, how does Word2Vec learn semantic relationships between words?",How does Word2Vec learn semantic relationships between words?,False,,8.8193,RAG_001
+"According to the PDF book, how does dense retrieval find relevant documents?",How does dense retrieval find relevant documents in a PDF book?,False,,0.6144,RAG_008
+"According to the PDF book, what is the difference between token embeddings and text embeddings?",difference between token embeddings and text embeddings in pdf book,False,,0.5158,RAG_015
+"According to the PDF book, how does dense retrieval differ from cross-encoder reranking?",How does dense retrieval differ from cross-encoder reranking in the PDF book?,False,,0.7636,RAG_016
+"According to the PDF book, why might a chatbot need memory and query rewriting together when users refer to earlier conversation turns?",Why does a chatbot need both memory and query rewriting when users refer to earlier conversation turns?,False,,0.905,RAG_020

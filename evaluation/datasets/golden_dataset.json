@@ -1,0 +1,364 @@
+[
+    {
+        "id": "RAG_001",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, how does Word2Vec learn semantic relationships between words?",
+        "reference_answer": "It trains a neural network on word neighborhoods in text, updating embeddings so words with similar neighbors tend to have similar vectors.",
+        "reference_pages": [
+            30,
+            31,
+            86
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_002",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, what is the main limitation of Bag-of-Words?",
+        "reference_answer": "It counts words but ignores the semantic meaning of text.",
+        "reference_pages": [
+            29,
+            30
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_003",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, what does a tokenizer do before a language model processes a prompt?",
+        "reference_answer": "It splits input text into tokens, such as words or word fragments.",
+        "reference_pages": [
+            60,
+            61
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_004",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, what is a text embedding?",
+        "reference_answer": "A single numerical vector representing a piece of text, such as a sentence, paragraph or document, intended to capture its meaning.",
+        "reference_pages": [
+            83
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_005",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, how does a KV cache accelerate generation?",
+        "reference_answer": "It reuses previously computed attention keys and values, avoiding repeated computation for previous token streams during generation.",
+        "reference_pages": [
+            105
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_006",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, what is in-context learning in prompt engineering?",
+        "reference_answer": "Providing correct examples of the desired task in the prompt to demonstrate what the model should do.",
+        "reference_pages": [
+            202
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_007",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, why do stateless LLMs forget earlier conversation turns?",
+        "reference_answer": "They do not retain previous conversation inputs by themselves; conversation memory must be supplied by the application.",
+        "reference_pages": [
+            231
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_008",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, how does dense retrieval find relevant documents?",
+        "reference_answer": "It embeds the query into the same vector space as the document archive and retrieves nearby document vectors.",
+        "reference_pages": [
+            250
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_009",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, how does a cross-encoder reranker score search results?",
+        "reference_answer": "It processes each query-document pair jointly to produce a relevance score used to reorder the results.",
+        "reference_pages": [
+            266
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_010",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, what three components are needed to evaluate a search system?",
+        "reference_answer": "A text archive, test queries, and relevance judgments for the documents associated with each query.",
+        "reference_pages": [
+            266,
+            267
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_011",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, what is grounded generation in RAG?",
+        "reference_answer": "The model generates an answer using the question and retrieved documents as its context.",
+        "reference_pages": [
+            272
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_012",
+        "category": "direct",
+        "difficulty": "easy",
+        "question": "According to the PDF book, what is query rewriting in RAG?",
+        "reference_answer": "An LLM reformulates a user message into a search query better suited to retrieving the required information.",
+        "reference_pages": [
+            277
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_013",
+        "category": "comparative",
+        "difficulty": "medium",
+        "question": "According to the PDF book, compare Bag-of-Words and Word2Vec in their representation of text.",
+        "reference_answer": "Bag-of-Words uses word counts to represent text, whereas Word2Vec learns dense word vectors from contextual neighborhoods to capture semantic relationships.",
+        "reference_pages": [
+            29,
+            30,
+            31
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_014",
+        "category": "comparative",
+        "difficulty": "medium",
+        "question": "According to the PDF book, compare static Word2Vec embeddings with contextual embeddings using the word bank.",
+        "reference_answer": "Word2Vec gives bank the same embedding in financial and river contexts; contextual representations can vary with the surrounding text and meaning.",
+        "reference_pages": [
+            33,
+            83
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_015",
+        "category": "comparative",
+        "difficulty": "medium",
+        "question": "According to the PDF book, what is the difference between token embeddings and text embeddings?",
+        "reference_answer": "Token embeddings represent individual tokens, whereas text embeddings provide a single vector for longer text such as a sentence or document.",
+        "reference_pages": [
+            79,
+            83
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_016",
+        "category": "comparative",
+        "difficulty": "medium",
+        "question": "According to the PDF book, how does dense retrieval differ from cross-encoder reranking?",
+        "reference_answer": "Dense retrieval searches for nearby separately embedded query and document vectors; a cross-encoder jointly examines each query-document pair to score and reorder candidates.",
+        "reference_pages": [
+            250,
+            266
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_017",
+        "category": "comparative",
+        "difficulty": "medium",
+        "question": "According to the PDF book, how does multi-query RAG differ from multi-hop RAG?",
+        "reference_answer": "Multi-query RAG searches multiple queries to gather evidence for a question; multi-hop RAG uses sequential searches in which later queries depend on earlier results.",
+        "reference_pages": [
+            277,
+            278
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_018",
+        "category": "multi_hop",
+        "difficulty": "hard",
+        "question": "According to the PDF book, explain how Word2Vec learns from word neighborhoods and how positive and negative training pairs contribute to that process.",
+        "reference_answer": "The model learns embeddings by predicting contextual relationships. Neighboring words form positive pairs, while randomly sampled words form negative pairs; training contrasts these examples.",
+        "reference_pages": [
+            30,
+            31,
+            86,
+            315
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_019",
+        "category": "multi_hop",
+        "difficulty": "hard",
+        "question": "According to the PDF book, explain how text embeddings enable dense retrieval and how the retrieved results are then used to generate a grounded RAG answer.",
+        "reference_answer": "Text embeddings encode passages as vectors. Dense retrieval embeds the query into the same space and finds nearby passages. The retrieved text and question are then supplied to an LLM to generate a grounded answer.",
+        "reference_pages": [
+            83,
+            250,
+            272
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_020",
+        "category": "multi_hop",
+        "difficulty": "hard",
+        "question": "According to the PDF book, why might a chatbot need memory and query rewriting together when users refer to earlier conversation turns?",
+        "reference_answer": "A stateless LLM does not retain earlier conversation turns on its own, so application memory supplies the conversation context. Query rewriting can turn a follow-up that refers to earlier turns into a useful search query.",
+        "reference_pages": [
+            231,
+            277
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_021",
+        "category": "multi_hop",
+        "difficulty": "hard",
+        "question": "According to the PDF book, how can query routing and agentic RAG help a chatbot answer questions using different organizational data sources?",
+        "reference_answer": "Query routing selects the appropriate data source, such as HR or CRM. Agentic RAG delegates information-needs decisions to the LLM, which can use data sources exposed as tools.",
+        "reference_pages": [
+            278
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_022",
+        "category": "multi_hop",
+        "difficulty": "hard",
+        "question": "According to the PDF book, explain why RAG can improve factuality and which two Ragas metrics assess whether the resulting answer is grounded and relevant.",
+        "reference_answer": "RAG supplies retrieved evidence to the model, which can reduce hallucinations and improve factuality. Faithfulness assesses consistency with the provided context, while answer relevance assesses relevance to the question.",
+        "reference_pages": [
+            272,
+            279
+        ],
+        "expected_tool": "rag_tool",
+        "answerable": true
+    },
+    {
+        "id": "RAG_023",
+        "category": "unanswerable",
+        "difficulty": "medium",
+        "question": "According to the PDF book, what are the technical specifications and exact parameter count of GPT-9?",
+        "reference_answer": "The requested information is not available in the provided PDF.",
+        "reference_pages": [],
+        "expected_tool": "rag_tool",
+        "answerable": false
+    },
+    {
+        "id": "RAG_024",
+        "category": "unanswerable",
+        "difficulty": "medium",
+        "question": "According to the PDF book, what are the technical specifications and exact parameter count of Llama 9?",
+        "reference_answer": "The requested information is not available in the provided PDF.",
+        "reference_pages": [],
+        "expected_tool": "rag_tool",
+        "answerable": false
+    },
+    {
+        "id": "RAG_025",
+        "category": "unanswerable",
+        "difficulty": "medium",
+        "question": "According to the PDF book, what are the technical specifications and exact parameter count of Gemini 9?",
+        "reference_answer": "The requested information is not available in the provided PDF.",
+        "reference_pages": [],
+        "expected_tool": "rag_tool",
+        "answerable": false
+    },
+    {
+        "id": "RAG_026",
+        "category": "unanswerable",
+        "difficulty": "medium",
+        "question": "According to the PDF book, what are the technical specifications and exact parameter count of Qwen9?",
+        "reference_answer": "The requested information is not available in the provided PDF.",
+        "reference_pages": [],
+        "expected_tool": "rag_tool",
+        "answerable": false
+    },
+    {
+        "id": "RAG_027",
+        "category": "unanswerable",
+        "difficulty": "medium",
+        "question": "According to the PDF book, what are the technical specifications and exact parameter count of GPT-8?",
+        "reference_answer": "The requested information is not available in the provided PDF.",
+        "reference_pages": [],
+        "expected_tool": "rag_tool",
+        "answerable": false
+    },
+    {
+        "id": "RAG_028",
+        "category": "general",
+        "difficulty": "easy",
+        "question": "Hello! How are you?",
+        "reference_answer": "A friendly greeting and response.",
+        "reference_pages": [],
+        "expected_tool": null,
+        "answerable": null
+    },
+    {
+        "id": "RAG_029",
+        "category": "general",
+        "difficulty": "easy",
+        "question": "Thank you for your help.",
+        "reference_answer": "A polite acknowledgement.",
+        "reference_pages": [],
+        "expected_tool": null,
+        "answerable": null
+    },
+    {
+        "id": "RAG_030",
+        "category": "general",
+        "difficulty": "easy",
+        "question": "Please wish me a good day.",
+        "reference_answer": "A friendly good-day wish.",
+        "reference_pages": [],
+        "expected_tool": null,
+        "answerable": null
+    }
+]

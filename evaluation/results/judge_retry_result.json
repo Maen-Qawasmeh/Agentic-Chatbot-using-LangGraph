@@ -1,0 +1,9 @@
+{
+    "case": "detailed_agent_answer",
+    "metric": "answer_correctness",
+    "previous_score": null,
+    "previous_error": "max_tokens length limit",
+    "max_tokens": 4096,
+    "retry_score": 0.5310840019599281,
+    "valid_score": true
+}

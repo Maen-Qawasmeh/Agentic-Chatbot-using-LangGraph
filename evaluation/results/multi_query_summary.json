@@ -1,0 +1,16 @@
+{
+    "evaluation_type": "pilot",
+    "evaluated_questions": 4,
+    "before_precision": 0.25,
+    "after_precision": 0.25,
+    "before_recall": 0.375,
+    "after_recall": 0.375,
+    "before_mrr": 0.5833333333333333,
+    "after_mrr": 0.5833333333333333,
+    "average_unique_candidates": 24.75,
+    "average_latency": 5.31635,
+    "fallback_count": 0,
+    "decision": "deferred",
+    "reason": "No retrieval improvement in the four pilot questions, increased latency, and limited semantic diversity between generated queries.",
+    "full_dataset_evaluation_completed": false
+}

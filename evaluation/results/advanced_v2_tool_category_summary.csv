@@ -1,0 +1,6 @@
+category,total_questions,correct_selections,accuracy,average_latency
+comparative,5,5,1.0,55.50912000000001
+direct,12,12,1.0,40.77450833333334
+general,3,3,1.0,1.3375000000000001
+multi_hop,5,5,1.0,51.75604
+unanswerable,5,1,0.2,13.08486

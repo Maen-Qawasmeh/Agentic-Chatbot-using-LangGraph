@@ -1,0 +1,57 @@
+{
+    "version": "2.0",
+    "status": "selected_for_end_to_end_evaluation",
+    "selected_pipeline": "query_rewritten_reranked",
+    "embedding_model": "nomic-embed-text",
+    "vector_store": "FAISS",
+    "index_name": "faiss_index",
+    "indexed_chunks": 908,
+    "retrieval": {
+        "semantic_search": true,
+        "bm25": true,
+        "semantic_candidates": 10,
+        "bm25_candidates": 10,
+        "semantic_weight": 0.5,
+        "bm25_weight": 0.5,
+        "fusion_method": "weighted_rrf",
+        "rrf_constant": 60
+    },
+    "reranking": {
+        "enabled": true,
+        "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "device": "cpu",
+        "batch_size": 8,
+        "max_length": 512,
+        "candidate_k": 20
+    },
+    "query_rewriting": {
+        "enabled": true,
+        "model": "qwen3:4b-instruct",
+        "temperature": 0.0,
+        "num_ctx": 2048,
+        "num_predict": 128,
+        "prompt": "\nYou are a search query rewriting assistant\nfor a Retrieval-Augmented Generation system.\n\nRewrite the user's question into a concise,\neffective search query for retrieving relevant\ntechnical information from a book.\n\nRules:\n- Preserve the original meaning and intent.\n- Preserve important technical terms.\n- Preserve model names, numbers, and constraints.\n- Preserve all parts of comparative questions.\n- Remove unnecessary conversational phrases.\n- Do not answer the question.\n- Do not introduce unsupported information.\n- Do not invent technical details.\n- Return only one rewritten search query.\n- Do not include explanations or markdown.\n"
+    },
+    "multi_query": {
+        "enabled": false,
+        "status": "experimental"
+    },
+    "final_top_k": 4,
+    "retrieval_evaluation": {
+        "evaluated_questions": 22,
+        "metrics": {
+            "precision_at_4": 0.4090909090909091,
+            "recall_at_4": 0.7689393939393938,
+            "mrr": 0.9015151515151515,
+            "hit_rate": 0.9545454545454546,
+            "average_latency": 1.7629681818181817
+        }
+    },
+    "limitations": [
+        "Evaluation uses a small single-book dataset.",
+        "Page-based relevance labels are incomplete.",
+        "Pipeline selection uses the same evaluation dataset.",
+        "Multi-query evaluation is limited to four cases.",
+        "End-to-end RAGAS evaluation is pending."
+    ]
+}

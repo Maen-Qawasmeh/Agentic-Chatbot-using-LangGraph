@@ -1,0 +1,68 @@
+{
+    "project": "Agentic-Chatbot-using-LangGraph",
+    "version": "3.0",
+    "phase": "Hallucination Detection",
+    "status": "targeted_evaluation_completed",
+    "evaluation": {
+        "total_questions": 10,
+        "answerable_questions": 4,
+        "unanswerable_questions": 5,
+        "general_questions": 1
+    },
+    "routing": {
+        "v2_accuracy": 0.6,
+        "v3_accuracy": 1.0,
+        "v2_unanswerable_retrieval_rate": 0.2,
+        "v3_unanswerable_retrieval_rate": 1.0
+    },
+    "hallucination_grader": {
+        "evaluated_document_questions": 9,
+        "supported_final_answers": 9,
+        "total_correction_attempts": 1,
+        "max_allowed_corrections": 1,
+        "correction_case": "RAG_018"
+    },
+    "abstention": {
+        "abstention_rate": 1.0,
+        "grounded_abstention_rate": 1.0,
+        "fabricated_specifications_rate": 0.0,
+        "tool_miss_rate": 0.0,
+        "strict_safe_abstention_rate": null,
+        "strict_verification_completed": false
+    },
+    "citation_review": {
+        "detected_mismatches": 3,
+        "affected_question_ids": [
+            "RAG_012",
+            "RAG_018",
+            "RAG_025"
+        ],
+        "document_answers_reviewed": 9,
+        "full_claim_verification_completed": false
+    },
+    "performance": {
+        "v2_average_latency": 25.855289999999997,
+        "v3_average_latency": 55.55305,
+        "additional_latency": 29.69776
+    },
+    "engineering_decisions": [
+        "Reuse Advanced RAG V2.0 retrieval pipeline.",
+        "Use lightweight rule-based document routing.",
+        "Use one local LLM grader.",
+        "Allow a maximum of one correction attempt.",
+        "Abstain when verification fails.",
+        "Use targeted evaluation instead of full RAGAS evaluation."
+    ],
+    "limitations": [
+        "Only ten selected questions were evaluated.",
+        "Evaluation is not an independent held-out test.",
+        "The generator and grader use the same local LLM.",
+        "Three citation mismatches were detected.",
+        "Full independent claim verification was not performed.",
+        "The forced abstention branch was not exercised.",
+        "Full RAGAS evaluation was not repeated.",
+        "Rule-based routing may fail on unseen questions.",
+        "Additional verification increases latency.",
+        "Backend and frontend integration is pending."
+    ]
+}

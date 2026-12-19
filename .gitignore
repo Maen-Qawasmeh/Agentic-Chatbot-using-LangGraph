@@ -1,0 +1,79 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables and Secrets
+.env
+.env.*
+!.env.example
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Vector Store
+vector_store/*
+!vector_store/.gitkeep
+
+# Local Data
+data/*
+!data/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Testing Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# VS Code
+.vscode/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Build and Distribution
+build/
+dist/
+*.egg-info/
+
+# API Credentials
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# PostgreSQL Backups
+*.dump
+*.backup
+
+# Hugging Face Cache
+.cache/
+.huggingface/
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+# Previous Dependency Snapshots
+requirements_before_*.txt
+
+# Editor Backup Files
+*~
+
+# Raw Evaluation Responses and Checkpoints
+evaluation/results/*_responses.json
+evaluation/results/*_checkpoint.json

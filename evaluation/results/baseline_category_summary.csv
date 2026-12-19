@@ -1,0 +1,4 @@
+category,total_questions,precision_at_k,recall_at_k,mrr,hit_rate,average_latency
+comparative,5,0.3,0.5333,0.4667,0.8,0.0352
+direct,12,0.375,0.8333,0.7222,0.9167,0.0497
+multi_hop,5,0.5,0.6833,0.5,0.8,0.0428

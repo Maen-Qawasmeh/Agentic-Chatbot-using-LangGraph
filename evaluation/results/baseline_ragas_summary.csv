@@ -1,0 +1,6 @@
+,mean_score,valid_scores,missing_scores,coverage
+context_precision,0.6931818181526513,22,0,1.0
+context_recall,0.9318181818181818,22,0,1.0
+faithfulness,0.8527414764380006,22,0,1.0
+answer_relevancy,0.8905764822007497,22,0,1.0
+answer_correctness,0.5637256909032629,22,0,1.0

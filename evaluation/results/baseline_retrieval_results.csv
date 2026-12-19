@@ -1,0 +1,23 @@
+id,category,difficulty,question,reference_pages,retrieved_pages,retrieved_count,latency_seconds,precision_at_k,recall_at_k,reciprocal_rank,hit
+RAG_001,direct,easy,"According to the PDF book, how does Word2Vec learn semantic relationships between words?","[30, 31, 86]","[31, 30, 86, 315]",4,0.0427,0.75,1.0,1.0,1
+RAG_002,direct,easy,"According to the PDF book, what is the main limitation of Bag-of-Words?","[29, 30]","[29, 29, 170, 171]",4,0.0318,0.5,0.5,1.0,1
+RAG_003,direct,easy,"According to the PDF book, what does a tokenizer do before a language model processes a prompt?","[60, 61]","[139, 98, 61, 65]",4,0.0334,0.25,0.5,0.3333333333333333,1
+RAG_004,direct,easy,"According to the PDF book, what is a text embedding?",[83],"[285, 285, 83, 311]",4,0.0758,0.25,1.0,0.3333333333333333,1
+RAG_005,direct,easy,"According to the PDF book, how does a KV cache accelerate generation?",[105],"[105, 106, 122, 107]",4,0.0387,0.25,1.0,1.0,1
+RAG_006,direct,easy,"According to the PDF book, what is in-context learning in prompt engineering?",[202],"[202, 9, 149, 9]",4,0.038,0.25,1.0,1.0,1
+RAG_007,direct,easy,"According to the PDF book, why do stateless LLMs forget earlier conversation turns?",[231],"[232, 231, 236, 239]",4,0.1478,0.25,1.0,0.5,1
+RAG_008,direct,easy,"According to the PDF book, how does dense retrieval find relevant documents?",[250],"[257, 251, 248, 262]",4,0.0322,0.0,0.0,0.0,0
+RAG_009,direct,easy,"According to the PDF book, how does a cross-encoder reranker score search results?",[266],"[266, 248, 264, 263]",4,0.0343,0.25,1.0,1.0,1
+RAG_010,direct,easy,"According to the PDF book, what three components are needed to evaluate a search system?","[266, 267]","[267, 280, 266, 280]",4,0.031,0.5,1.0,1.0,1
+RAG_011,direct,easy,"According to the PDF book, what is grounded generation in RAG?",[272],"[10, 272, 272, 274]",4,0.0562,0.5,1.0,0.5,1
+RAG_012,direct,easy,"According to the PDF book, what is query rewriting in RAG?",[277],"[277, 277, 277, 272]",4,0.0343,0.75,1.0,1.0,1
+RAG_013,comparative,medium,"According to the PDF book, compare Bag-of-Words and Word2Vec in their representation of text.","[29, 30, 31]","[86, 170, 30, 29]",4,0.0375,0.5,0.6666666666666666,0.3333333333333333,1
+RAG_014,comparative,medium,"According to the PDF book, compare static Word2Vec embeddings with contextual embeddings using the word bank.","[33, 83]","[86, 33, 32, 85]",4,0.0347,0.25,0.5,0.5,1
+RAG_015,comparative,medium,"According to the PDF book, what is the difference between token embeddings and text embeddings?","[79, 83]","[32, 59, 82, 292]",4,0.0335,0.0,0.0,0.0,0
+RAG_016,comparative,medium,"According to the PDF book, how does dense retrieval differ from cross-encoder reranking?","[250, 266]","[248, 266, 248, 264]",4,0.0354,0.25,0.5,0.5,1
+RAG_017,comparative,medium,"According to the PDF book, how does multi-query RAG differ from multi-hop RAG?","[277, 278]","[278, 277, 272, 271]",4,0.035,0.5,1.0,1.0,1
+RAG_018,multi_hop,hard,"According to the PDF book, explain how Word2Vec learns from word neighborhoods and how positive and negative training pairs contribute to that process.","[30, 31, 86, 315]","[31, 86, 315, 93]",4,0.035,0.75,0.75,1.0,1
+RAG_019,multi_hop,hard,"According to the PDF book, explain how text embeddings enable dense retrieval and how the retrieved results are then used to generate a grounded RAG answer.","[83, 250, 272]","[248, 272, 251, 250]",4,0.0761,0.5,0.6666666666666666,0.5,1
+RAG_020,multi_hop,hard,"According to the PDF book, why might a chatbot need memory and query rewriting together when users refer to earlier conversation turns?","[231, 277]","[239, 232, 233, 234]",4,0.0362,0.0,0.0,0.0,0
+RAG_021,multi_hop,hard,"According to the PDF book, how can query routing and agentic RAG help a chatbot answer questions using different organizational data sources?",[278],"[277, 278, 278, 49]",4,0.0344,0.5,1.0,0.5,1
+RAG_022,multi_hop,hard,"According to the PDF book, explain why RAG can improve factuality and which two Ragas metrics assess whether the resulting answer is grounded and relevant.","[272, 279]","[271, 279, 279, 272]",4,0.0322,0.75,1.0,0.5,1

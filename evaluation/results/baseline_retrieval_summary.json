@@ -1,0 +1,18 @@
+{
+    "configuration": {
+        "embedding_model": "nomic-embed-text",
+        "vector_store": "FAISS",
+        "search_type": "similarity",
+        "chunk_size": 1000,
+        "chunk_overlap": 200,
+        "top_k": 4
+    },
+    "metrics": {
+        "total_questions": 22,
+        "mean_precision_at_k": 0.38636363636363635,
+        "mean_recall_at_k": 0.731060606060606,
+        "mrr": 0.6136363636363636,
+        "hit_rate": 0.8636363636363636,
+        "average_latency_seconds": 0.04482727272727272
+    }
+}
