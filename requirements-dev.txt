@@ -1,0 +1,9 @@
+# ================= Application Dependencies =================
+
+-r requirements.txt
+
+# ================= Automated Testing =================
+
+pytest==9.2.0
+pytest-mock==3.17.0
+pytest-cov==7.1.0
