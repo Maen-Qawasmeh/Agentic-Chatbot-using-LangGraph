@@ -12,6 +12,9 @@ Built by **Maen Qawasmeh — AI Engineer**.
 ![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?logo=streamlit&logoColor=white)
 ![RAGAS](https://img.shields.io/badge/RAGAS-Evaluation-5C6BC0)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector%20Search-087EA4)
+![Tests](https://img.shields.io/badge/Tests-118%20Passed-brightgreen)
+![Coverage](https://img.shields.io/badge/Backend%20Coverage-85%25-brightgreen)
+![Pytest](https://img.shields.io/badge/Testing-Pytest-blue)
 
 ## Table of contents
 
@@ -67,7 +70,7 @@ This is a single-agent engineering and evaluation project, not a multi-agent sys
 | User interface           | Streamlit, chat history, PDF attachments, Markdown, streaming and retrieved sources  |
 | Evaluation               | Page-level retrieval metrics, five RAGAS metrics, routing and abstention analysis    |
 | Observability            | Optional LangSmith tracing                                                           |
-| Validation               | Integration tests, targeted regression tests and manual acceptance testing           |
+| Validation               | 118 automated tests, 85% backend statement coverage and manual acceptance testing    |
 
 ## System architecture
 
@@ -565,20 +568,170 @@ There were still **three citation mismatches** in the final report. Grader accep
 
 ## Testing and observability
 
-### Automated and integration checks
+### Automated testing and software quality
 
-The following commands were used during development (some tests need provider configuration, PostgreSQL, a local Ollama service, or an existing indexed PDF):
+The project includes a Pytest-based automated testing suite covering individual backend components and their integration. Tests use controlled substitutes for external models and APIs, while exercising the real LangGraph workflow, PDF processing, FAISS, BM25, rank fusion and an isolated PostgreSQL database where appropriate.
+
+#### Latest local test results
+
+| Metric | Result |
+| --- | ---: |
+| Unit tests | 101 |
+| Integration tests | 17 |
+| Total automated tests | 118 |
+| Passed tests | 118 |
+| Failed tests | 0 |
+| Backend statement coverage | 85% |
+| Covered statements | 789 / 932 |
+
+The full suite passed locally in 18.90 seconds in the latest reported run, with one warning. Execution time varies by machine and environment. These badges and results reflect local testing, not a deployed CI pipeline.
+
+#### Test architecture
+
+| Layer | Scope |
+| --- | --- |
+| Unit tests | LLM provider selection, tools, HITL, retrieval functions, verification, memory and agent routing |
+| Workflow integration | LangGraph routing, actual tool execution, verified and unverified RAG paths, missing-document handling, state reset |
+| RAG integration | Real PDF loading, text chunking, FAISS indexing and reload, dense search, BM25 and rank fusion; deterministic embeddings and mocked model predictions |
+| PostgreSQL integration | Real conversation metadata, checkpoint recovery using a new connection, and deletion |
+| Streaming integration | Incremental message chunks, node updates, tool execution and HITL interrupt/resume |
+| Live checks | Optional real-service checks kept outside automatic Pytest discovery |
+
+Shared fixtures provide mock services, temporary paths, unique thread IDs and in-memory checkpoints where appropriate. PostgreSQL-dependent tests are opt-in and use an isolated temporary database rather than the application's conversation database.
+
+#### Backend statement coverage
+
+| Backend module | Coverage |
+| --- | ---: |
+| `chatbot.py` | 68% |
+| `hallucination.py` | 95% |
+| `hitl.py` | 100% |
+| `llm.py` | 100% |
+| `memory.py` | 97% |
+| `rag.py` | 91% |
+| `state.py` | 100% |
+| `tools.py` | 82% |
+| **Total** | **85%** |
+
+| Testing stage | Backend coverage |
+| --- | ---: |
+| Initial unit testing | 52% |
+| Extended unit testing | 70% |
+| Unit and integration testing | 85% |
+
+Statement coverage does not measure LLM factual accuracy, frontend coverage or production security. The fake models deliberately make automated checks reproducible rather than assessing model quality.
+
+#### Install development dependencies
 
 ```bash
-python -m tests.test_ollama
-python -m tests.test_postgres
-python -m tests.test_openai
-python -m tests.test_hallucination
-python -m tests.test_rag_integration
-python -m tests.test_conversation_management
+python -m pip install -r requirements-dev.txt
 ```
 
-Advanced retrieval tests also checked ingestion, retrieval, RAG tool behavior and per-thread vector store isolation. The hallucination suite exercised supported answers, unsupported claims, one-attempt correction limits, missing evidence and verification failure handling.
+#### Run unit tests
+
+```bash
+python -m pytest tests/unit/ -v
+```
+
+Expected: 101 passed.
+
+#### Run automated tests without PostgreSQL
+
+```bash
+python -m pytest tests/ -v
+```
+
+Expected: 115 passed, 3 skipped. The three PostgreSQL integration tests require explicit opt-in. The default `python -m pytest` uses the unit test directory configured in `pytest.ini`.
+
+#### Start the isolated PostgreSQL test database
+
+With Docker Desktop or Docker Engine running:
+
+```bash
+docker run -d \
+  --name agentic-chatbot-test-db \
+  --rm \
+  -e POSTGRES_DB=agentic_chatbot_test \
+  -e POSTGRES_USER=test_user \
+  -e POSTGRES_PASSWORD=test_password \
+  -p 127.0.0.1:55432:5432 \
+  postgres:18
+```
+
+```bash
+docker exec agentic-chatbot-test-db \
+  pg_isready -U test_user -d agentic_chatbot_test
+```
+
+The credentials above are disposable, local test credentials only. The container is bound to loopback on port 55432, separate from the normal application database. No modification of the project's `.env` is needed.
+
+#### Run all automated tests
+
+```bash
+RUN_POSTGRES_TESTS=1 python -m pytest tests/ -v
+```
+
+Expected: 118 passed.
+
+#### Generate coverage reports
+
+```bash
+RUN_POSTGRES_TESTS=1 python -m pytest tests/ \
+  --cov=backend \
+  --cov-report=term-missing \
+  --cov-report=html \
+  --cov-report=xml
+```
+
+Reports include a terminal summary, `htmlcov/index.html` and `coverage.xml`. Generated coverage and cache files are gitignored. The XML report can be used as an artifact in a future CI workflow.
+
+#### Manual live checks
+
+Live scripts are stored in `tests/live/` using the `check_*.py` naming convention, outside normal Pytest discovery. They can require actual model services, API credentials, model downloads or a locally supplied PDF. They are not included in the 118 automated test results. The reorganized scripts have been syntax-checked; a new full live run has not been reported.
+
+| Script | Purpose |
+| --- | --- |
+| `check_ollama.py` | Local Ollama connection |
+| `check_openai.py` | OpenAI provider connectivity and usage |
+| `check_postgres.py` | Test database connectivity |
+| `check_conversation_management.py` | Conversation creation, rename and deletion |
+| `check_advanced_rag.py` | Real PDF ingestion and retrieval |
+| `check_hallucination.py` | Live answer verification and abstention |
+| `check_rag_integration.py` | End-to-end RAG workflow with a new test PDF thread |
+| `check_streaming.py` | Streaming on a new test thread |
+
+Run these manually from the repository root when the relevant service is available. For example:
+
+```bash
+python -m tests.live.check_ollama
+```
+
+For the OpenAI check, a valid API key and configured model are required; this may incur API charges:
+
+```bash
+LLM_PROVIDER=openai python -m tests.live.check_openai
+```
+
+Database-dependent live checks require the isolated database environment before importing the backend. A Bash example for the database connectivity check:
+
+```bash
+POSTGRES_HOST=127.0.0.1 POSTGRES_PORT=55432 \
+POSTGRES_DB=agentic_chatbot_test POSTGRES_USER=test_user \
+POSTGRES_PASSWORD=test_password \
+python -m tests.live.check_postgres
+```
+
+Use the same isolated environment for the conversation-management, streaming and RAG integration live scripts. PDF-based checks require the locally obtained evaluation PDF. Live RAG checks can create local FAISS indexes under the ignored vector-store directory; test indexes may remain after the run. Do not execute live checks against production data.
+
+When finished, stop the temporary test database:
+
+```bash
+docker stop agentic-chatbot-test-db
+```
+
+Because it was started with `--rm`, Docker removes the container on stop; this test database is disposable.
+
+#### Earlier live integration results
 
 The final OpenAI-based integration run passed verified document Q&A, RAG with verification disabled, general questions, calculator routing, missing-PDF handling, RAG state reset and PostgreSQL persistence.
 
@@ -646,7 +799,15 @@ Agentic-Chatbot-using-LangGraph/
 │   │   └── golden_dataset.json
 │   ├── results/                    # Experimental results and checkpoints
 │   └── reports/                    # Evaluation documentation
-├── tests/                          # Regression and integration tests
+├── tests/
+│   ├── conftest.py                 # Shared automated test fixtures
+│   ├── unit/                       # 101 unit tests
+│   ├── integration/                # 17 integration tests
+│   └── live/                       # Optional manual live checks
+├── assets/
+│   └── screenshots/                # Application screenshots
+├── pytest.ini                      # Pytest discovery and markers
+├── requirements-dev.txt            # Development and testing dependencies
 ├── data/                           # Local source data (gitignored)
 ├── vector_store/                   # Local conversation indexes (gitignored)
 ├── .env.example                    # Example configuration; no real keys
@@ -784,12 +945,27 @@ If the Ollama service is not already running, start it using the appropriate met
 
 ### 6. Verify the connections
 
+Check Ollama and the configured local models:
+
 ```bash
-python -m tests.test_postgres
-python -m tests.test_openai
+ollama list
 ```
 
-Use the Ollama test for local generation when applicable. Ensure both PostgreSQL and the embedding service are reachable before testing the PDF workflow.
+For local generation, optionally run:
+
+```bash
+python -m tests.live.check_ollama
+```
+
+For OpenAI generation, optionally use the provider-specific live check (a real API request may incur charges):
+
+```bash
+LLM_PROVIDER=openai python -m tests.live.check_openai
+```
+
+Verify the application's PostgreSQL host, port, database and credentials using your database administration tool or client. Database-dependent live checks intentionally require the separate test database; see [Testing and observability](#testing-and-observability) for setup and commands.
+
+Ensure both the application database and the Ollama embedding service are reachable before testing the PDF workflow.
 
 ### 7. Start the application
 
@@ -882,7 +1058,7 @@ Only load FAISS indexes created by the application or from trusted sources when 
 
 ### Future work
 
-- Cloud deployment and CI/CD with a hosted PostgreSQL instance and persistent document storage.
+- Docker-based application deployment, CI/CD automation, cloud hosting and persistent document storage (not yet deployed).
 - Authentication, authorization and multi-user resource isolation before public access.
 - Automated citation validation and a larger held-out benchmark.
 - Wider document format support and OCR.

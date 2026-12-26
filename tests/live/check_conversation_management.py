@@ -1,5 +1,9 @@
 import uuid
 
+from tests.live._safety import require_test_database
+
+require_test_database()
+
 from backend.memory import (
     create_conversation,
     get_conversation_title,

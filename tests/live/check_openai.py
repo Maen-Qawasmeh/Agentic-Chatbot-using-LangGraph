@@ -9,6 +9,10 @@ def test_openai():
     print("=" * 50)
 
     info = get_model_info()
+    if info["provider"] != "openai":
+        raise RuntimeError(
+            "This live check requires LLM_PROVIDER=openai."
+    )
 
     print(f"Provider: {info['provider']}")
     print(f"Model: {info['model']}")

@@ -1,40 +1,44 @@
 
 
 import uuid
+from pathlib import Path
 
 from langchain_core.messages import HumanMessage
 
 from backend.chatbot import chatbot, all_tools
 from backend.rag import (
-    VECTOR_STORE_PATH,
+    ingest_rag_document,
     has_rag_document
 )
+from tests.live._safety import require_test_database
 
+require_test_database()
 
 # =========================================================
 # Configuration
 # =========================================================
 
-available_threads = [
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-    path.name
-
-    for path in VECTOR_STORE_PATH.iterdir()
-
-    if path.is_dir()
-    and has_rag_document(path.name)
-]
-
-assert available_threads, (
-    "No indexed PDF found. "
-    "Run test_advanced_rag first."
+PDF_PATH = (
+    PROJECT_ROOT
+    / "data"
+    / "HandsOnLargeLanguageModelsLanguageAlammar.pdf"
 )
 
-THREAD_ID = available_threads[0]
+assert PDF_PATH.is_file(), f"PDF not found: {PDF_PATH}"
 
-print("Existing PDF Thread:", THREAD_ID)
+THREAD_ID = str(uuid.uuid4())
 
-print("\nRegistered Tools:")
+ingest_rag_document(
+    file_path=str(PDF_PATH),
+    thread_id=THREAD_ID,
+    original_filename=PDF_PATH.name
+)
+
+assert has_rag_document(THREAD_ID)
+
+print("New Test PDF Thread:", THREAD_ID)
 
 for tool in all_tools:
 

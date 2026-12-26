@@ -1,11 +1,13 @@
 from backend.chatbot import chatbot
 from langchain_core.messages import HumanMessage
+from tests.live._safety import require_test_database
 
+require_test_database()
+import uuid
 
 CONFIG = {
     "configurable": {
-        "thread_id": "thread-1"
-    }
+        "thread_id": str(uuid.uuid4()) }
 }
 
 

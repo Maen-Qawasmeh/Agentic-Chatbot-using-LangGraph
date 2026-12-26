@@ -1,5 +1,8 @@
 from backend.memory import conn, get_all_threads
 
+from tests.live._safety import require_test_database
+
+require_test_database()
 
 with conn.cursor() as cursor:
 

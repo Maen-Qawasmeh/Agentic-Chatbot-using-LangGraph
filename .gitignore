@@ -77,3 +77,6 @@ requirements_before_*.txt
 # Raw Evaluation Responses and Checkpoints
 evaluation/results/*_responses.json
 evaluation/results/*_checkpoint.json
+
+# Generated coverage report
+/coverage.xml
