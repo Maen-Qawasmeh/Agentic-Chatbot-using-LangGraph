@@ -80,3 +80,8 @@ evaluation/results/*_checkpoint.json
 
 # Generated coverage report
 /coverage.xml
+# Docker environment secrets
+/.env.docker
+
+# Docker environment template
+!/.env.docker.example

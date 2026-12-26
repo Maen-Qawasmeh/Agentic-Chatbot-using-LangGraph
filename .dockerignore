@@ -1,0 +1,56 @@
+# Git
+.git/
+.github/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+*.pem
+*.key
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Testing and coverage
+tests/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+pytest.ini
+requirements-dev.txt
+
+# Local databases and documents
+data/
+database/
+vector_store/
+*.pdf
+*.db
+*.sqlite
+*.sqlite3
+
+# Development and evaluation
+notebooks/
+evaluation/
+assets/
+*.ipynb
+requirements_before_*.txt
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

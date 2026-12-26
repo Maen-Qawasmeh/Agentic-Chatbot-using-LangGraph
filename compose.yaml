@@ -1,0 +1,98 @@
+name: agentic-chatbot
+
+services:
+
+  # ================= PostgreSQL =================
+
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    networks:
+      - chatbot_network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ================= Ollama =================
+
+  ollama:
+    image: ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
+    restart: unless-stopped
+
+    volumes:
+      - ollama_data:/root/.ollama
+
+    networks:
+      - chatbot_network
+
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # ================= Application =================
+
+  app:
+    image: ${APP_IMAGE:-agentic-chatbot:local}
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    env_file:
+      - .env.docker
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      OLLAMA_BASE_URL: http://ollama:11434
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    volumes:
+      - app_data:/app/data
+      - vector_store:/app/vector_store
+      - huggingface_cache:/home/appuser/.cache/huggingface
+
+    networks:
+      - chatbot_network
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+
+# ================= Persistent Volumes =================
+
+volumes:
+  postgres_data:
+  ollama_data:
+  app_data:
+  vector_store:
+  huggingface_cache:
+
+# ================= Networking =================
+
+networks:
+  chatbot_network:
+    driver: bridge
