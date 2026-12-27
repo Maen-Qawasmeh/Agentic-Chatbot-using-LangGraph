@@ -1,6 +1,6 @@
 # Agentic Chatbot using LangGraph
 
-**An end-to-end single-agent AI assistant with tool calling, persistent conversational memory, advanced retrieval-augmented generation, answer verification, human approval, and a streaming Streamlit interface.**
+**An end-to-end single-agent AI assistant with tool calling, persistent conversational memory, advanced retrieval-augmented generation, answer verification, human approval, a streaming Streamlit interface, and a verified Docker-based cloud deployment with CI/CD and automatic rollback.**
 
 Built by **Maen Qawasmeh — AI Engineer**.
 
@@ -15,6 +15,14 @@ Built by **Maen Qawasmeh — AI Engineer**.
 ![Tests](https://img.shields.io/badge/Tests-118%20Passed-brightgreen)
 ![Coverage](https://img.shields.io/badge/Backend%20Coverage-85%25-brightgreen)
 ![Pytest](https://img.shields.io/badge/Testing-Pytest-blue)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)
+![AWS EC2](https://img.shields.io/badge/AWS-EC2%20Deployment-FF9900)
+[![CI Pipeline](https://github.com/Maen-Qawasmeh/Agentic-Chatbot-using-LangGraph/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Maen-Qawasmeh/Agentic-Chatbot-using-LangGraph/actions/workflows/ci.yml)
+![CD](https://img.shields.io/badge/CD-Systemd%20%2B%20Rollback-238636)
+
+**Deployment status:** AWS EC2 deployment, automated image updates, controlled rollback and external-device demo access have been validated. This remains a single-agent engineering demo, not a production-certified multi-user service.
+
+[Docker Hub image](https://hub.docker.com/r/maenqawasmeh/agentic-chatbot) · [CI workflow runs](https://github.com/Maen-Qawasmeh/Agentic-Chatbot-using-LangGraph/actions)
 
 ## Table of contents
 
@@ -33,6 +41,9 @@ Built by **Maen Qawasmeh — AI Engineer**.
 - [Testing and observability](#testing-and-observability)
 - [Project structure](#project-structure)
 - [Installation and configuration](#installation-and-configuration)
+- [Docker deployment](#docker-deployment)
+- [AWS cloud deployment and demo access](#aws-cloud-deployment-and-demo-access)
+- [Continuous integration and deployment](#continuous-integration-and-deployment)
 - [Usage examples](#usage-examples)
 - [Development journey](#development-journey)
 - [Security, limitations and future work](#security-limitations-and-future-work)
@@ -42,7 +53,7 @@ Built by **Maen Qawasmeh — AI Engineer**.
 
 This project explores how to engineer an AI assistant that does more than generate conversational text. It can make tool-selection decisions, retrieve evidence from uploaded PDF documents, verify document-grounded answers, persist conversations across application restarts, and pause a simulated action until a human approves or rejects it.
 
-The project evolved from a basic LangGraph workflow into an integrated application through iterative development, retrieval experiments, RAGAS evaluation, error analysis, and backend/frontend integration.
+The project evolved from a basic LangGraph workflow into an integrated application through iterative development, retrieval experiments, RAGAS evaluation, error analysis, backend/frontend integration, automated testing, containerization and a verified AWS EC2 deployment. GitHub Actions builds and publishes validated container images, and an EC2-side systemd timer automatically checks for updates and can restore the previous image after a failed deployment check.
 
 Two LLM execution modes are supported:
 
@@ -71,6 +82,9 @@ This is a single-agent engineering and evaluation project, not a multi-agent sys
 | Evaluation               | Page-level retrieval metrics, five RAGAS metrics, routing and abstention analysis    |
 | Observability            | Optional LangSmith tracing                                                           |
 | Validation               | 118 automated tests, 85% backend statement coverage and manual acceptance testing    |
+| Containerized runtime    | Docker Compose with app, PostgreSQL and Ollama services and persistent volumes |
+| CI/CD                    | GitHub Actions, Docker Hub, systemd-driven image deployment and automatic rollback |
+| Cloud demo               | AWS EC2 with on-demand HTTPS demo access, tested from another device |
 
 ## System architecture
 
@@ -134,6 +148,10 @@ The graph is a conceptual overview of the implemented behavior, rather than a li
 - **Evaluation:** RAGAS 0.4.4, pandas, NumPy, custom page-level metrics.
 - **Tracing:** LangSmith.
 - **Development:** Jupyter notebooks, VS Code, Git and a Python virtual environment.
+- **Testing and CI:** Pytest, pytest-cov, PostgreSQL integration tests and GitHub Actions.
+- **Containerization:** Docker Engine, Docker Compose, Python 3.12 slim Linux image, CPU PyTorch and non-root application user.
+- **Registry and deployment:** Docker Hub, AWS EC2 (Ubuntu 24.04 LTS, Linux amd64), Bash, systemd service and timer.
+- **Demo access:** SSH port forwarding for administration and on-demand Cloudflare Quick Tunnel for temporary HTTPS browser access.
 
 ## LLM providers: OpenAI and Ollama
 
@@ -584,7 +602,7 @@ The project includes a Pytest-based automated testing suite covering individual 
 | Backend statement coverage | 85% |
 | Covered statements | 789 / 932 |
 
-The full suite passed locally in 18.90 seconds in the latest reported run, with one warning. Execution time varies by machine and environment. These badges and results reflect local testing, not a deployed CI pipeline.
+The full suite passed locally in 18.90 seconds in the latest reported run, with one warning. Execution time varies by machine and environment. These numerical results reflect the recorded local suite. The automated suite and Docker build also passed in GitHub Actions; the CI workflow enforces a minimum backend statement coverage threshold of 80%.
 
 #### Test architecture
 
@@ -683,7 +701,7 @@ RUN_POSTGRES_TESTS=1 python -m pytest tests/ \
   --cov-report=xml
 ```
 
-Reports include a terminal summary, `htmlcov/index.html` and `coverage.xml`. Generated coverage and cache files are gitignored. The XML report can be used as an artifact in a future CI workflow.
+Reports include a terminal summary, `htmlcov/index.html` and `coverage.xml`. Generated coverage and cache files are gitignored. The CI workflow uploads test and coverage reports as an artifact.
 
 #### Manual live checks
 
@@ -806,6 +824,18 @@ Agentic-Chatbot-using-LangGraph/
 │   └── live/                       # Optional manual live checks
 ├── assets/
 │   └── screenshots/                # Application screenshots
+├── .github/
+│   └── workflows/
+│       └── ci.yml                   # Automated tests, image build and conditional registry push
+├── deploy/
+│   ├── deploy.sh                    # Image update, validation and rollback
+│   ├── agentic-chatbot-deploy.service # systemd one-shot deployment service
+│   └── agentic-chatbot-deploy.timer   # Periodic update check
+├── Dockerfile                      # CPU-only, non-root application image
+├── compose.yaml                    # App, PostgreSQL and Ollama services
+├── .dockerignore                   # Excludes local data and secrets from build context
+├── .env.docker.example             # Docker environment template
+├── .gitattributes                  # LF line endings for Linux deployment files
 ├── pytest.ini                      # Pytest discovery and markers
 ├── requirements-dev.txt            # Development and testing dependencies
 ├── data/                           # Local source data (gitignored)
@@ -829,7 +859,7 @@ Local PDF files, vector indexes, credentials, database contents and virtual envi
 - API credentials for whichever optional external tools or hosted models you intend to use.
 - Sufficient memory and disk space for models, PDF indexes and dependencies.
 
-The application was developed and tested on Windows using VS Code and Git Bash.
+The application was developed and tested on Windows using VS Code and Git Bash. Its containerized runtime was also validated on Linux amd64 and Ubuntu EC2.
 
 ### 1. Clone the repository
 
@@ -838,7 +868,7 @@ git clone https://github.com/Maen-Qawasmeh/Agentic-Chatbot-using-LangGraph.git
 cd Agentic-Chatbot-using-LangGraph
 ```
 
-The URL assumes the repository is published under the indicated GitHub account and project name.
+For the containerized installation, clone the same repository and follow [Docker deployment](#docker-deployment).
 
 ### 2. Create and activate a virtual environment
 
@@ -863,7 +893,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-The requirements were prepared from the working development environment. A fresh installation on other operating systems and hardware has not yet been independently validated.
+The requirements were prepared from the working development environment. Linux amd64 container builds were validated both in CI and on EC2; native installations on other operating systems and hardware may still require adjustments.
 
 ### 3. Configure the environment
 
@@ -983,6 +1013,220 @@ python -m backend.chatbot
 
 Upload a PDF through the application to create its conversation-specific index. The evaluation book is a separately obtained source; the repository does not need to distribute the original PDF to demonstrate the ingestion workflow.
 
+## Docker deployment
+
+The project provides a Docker Compose setup for the application and its local model and database dependencies. Docker eliminates the need to install the Python application dependencies directly on the host.
+
+### Runtime services and storage
+
+| Service | Runtime | Access |
+| --- | --- | --- |
+| `app` | Non-root Python 3.12 / Streamlit image with CPU PyTorch | Host loopback `127.0.0.1:8501` |
+| `postgres` | PostgreSQL 18 | Internal Compose network, port 5432 |
+| `ollama` | Digest-pinned Ollama image | Internal Compose network, port 11434 |
+
+The services share a Compose bridge network. Inside the app container, PostgreSQL is addressed as `postgres` and Ollama as `http://ollama:11434`; `localhost` inside a container is not the host. Database and model ports are not published to the Internet.
+
+The image is built from a Python slim base, installs pinned dependencies and CPU-only PyTorch, runs as a non-root user, and includes a Streamlit HTTP health check. Compose waits for the PostgreSQL and Ollama readiness checks before starting the app. The checks indicate service availability, not complete model or RAG correctness.
+
+| Named volume | Purpose |
+| --- | --- |
+| `postgres_data` | PostgreSQL data and persistent chat checkpoints |
+| `ollama_data` | Downloaded Ollama models |
+| `app_data` | Application data and document-related storage |
+| `vector_store` | Persisted conversation-specific FAISS indexes |
+| `huggingface_cache` | Cached cross-encoder model files |
+
+The named volumes survive ordinary container recreation and `docker compose down`. Do not use `down -v` or remove the volumes unless their contents can be discarded; persistence is not a substitute for backups.
+
+### Run locally with Docker Compose
+
+Prerequisites: Docker Engine or Docker Desktop with Compose, sufficient CPU, memory and disk, and network access for images and model downloads.
+
+```bash
+cp .env.docker.example .env.docker
+```
+
+Edit the copied file privately: configure `POSTGRES_PASSWORD` with a strong unique password, select `LLM_PROVIDER=ollama`, and supply credentials for any external tools you intend to use. Keep `.env.docker` out of version control. For a local source build retain the template's `APP_IMAGE=agentic-chatbot:local`. On Linux, use restrictive file permissions such as `chmod 600 .env.docker`.
+
+```bash
+docker compose --env-file .env.docker config --quiet
+docker compose --env-file .env.docker up -d postgres ollama
+docker compose --env-file .env.docker exec ollama ollama pull qwen3:4b-instruct
+docker compose --env-file .env.docker exec ollama ollama pull nomic-embed-text
+docker compose --env-file .env.docker up -d --build app
+docker compose --env-file .env.docker ps
+```
+
+Open `http://localhost:8501`. Verify the HTTP server with:
+
+```bash
+curl -fsS http://127.0.0.1:8501/_stcore/health
+```
+
+The model downloads are required on a fresh volume; first-use reranker initialization can also take additional time and disk space.
+
+### Use the prebuilt Docker Hub image
+
+The CI-published Linux amd64 app image is available at [Docker Hub](https://hub.docker.com/r/maenqawasmeh/agentic-chatbot). Instead of building from source, set the following in the private Docker environment:
+
+```dotenv
+APP_IMAGE=maenqawasmeh/agentic-chatbot:latest
+LLM_PROVIDER=ollama
+```
+
+After preparing the dependency services and models as above:
+
+```bash
+docker compose --env-file .env.docker pull app
+docker compose --env-file .env.docker up -d --no-build app
+```
+
+Published images include `latest` and commit-derived `sha-<full-commit-sha>` tags. Deployment uses the resolved image digest for reproducibility rather than relying solely on the mutable `latest` tag.
+
+## AWS cloud deployment and demo access
+
+### Validated cloud environment
+
+| Component | Observed deployment configuration |
+| --- | --- |
+| Cloud platform | Amazon EC2, Europe (Stockholm), `eu-north-1` |
+| Host | Ubuntu Server 24.04 LTS, Linux amd64 |
+| Instance | `m7i-flex.large`, 2 vCPUs, 8 GiB RAM |
+| Root storage | 30 GiB encrypted gp3 EBS |
+| LLM and embeddings | Ollama with Qwen3 4B Instruct and nomic-embed-text |
+| Runtime | Docker Engine and Docker Compose |
+| Persistence | PostgreSQL and Docker named volumes on the EC2 host |
+| Administration | Restricted SSH access; AWS Systems Manager agent and Run Command were also verified |
+| Access | Loopback-only app port with SSH forwarding, plus a temporary HTTPS demo tunnel when needed |
+
+The Ollama models run on the EC2 CPU; demo visitors do not need to install Ollama or provide an LLM API key. External tools may still require configured API credentials and have their own usage limits.
+
+```mermaid
+flowchart LR
+    V["Demo visitor"] -->|"HTTPS (on demand)"| T["Cloudflare Quick Tunnel edge"]
+    A["Administrator"] -->|"Restricted SSH forwarding"| H
+    subgraph EC2["AWS EC2 — Ubuntu"]
+        T --> CF["cloudflared connector (on demand)"]
+        CF --> H["127.0.0.1:8501"]
+        H --> APP["Streamlit + LangGraph app"]
+        subgraph NET["Private Compose bridge"]
+            APP <-->|"Checkpoints and metadata"| PG["PostgreSQL"]
+            APP <-->|"Generation and embeddings"| O["Ollama: Qwen3 / nomic-embed-text"]
+        end
+        PG --> PVD["PostgreSQL data"]
+        O --> OVD["Ollama model data"]
+        APP --> AVD["App data, FAISS, HF cache"]
+    end
+    APP -.->|"Optional API tools"| APIs["External services"]
+```
+
+The host address, private keys, credentials and active demo URL are intentionally omitted. For private administration, use SSH local port forwarding to the host's loopback app port. The temporary HTTPS demo was tested successfully from a separate device. The URL is shared individually by the project owner, not published here. It is not an authenticated access boundary: anyone with the URL can access the demo while it is running, and stored conversations are not isolated by authenticated user. Use non-sensitive test data and close demo access when it is no longer needed.
+
+AWS CloudFront was evaluated as an alternative for a shareable AWS-hosted HTTPS endpoint; distribution creation is pending account verification and is **not** part of the validated deployment. AWS account limits, credits and resource usage vary. A running EC2 instance and retained storage may consume credits or incur charges under the applicable account plan.
+
+### Cloud acceptance checks
+
+| Check | Recorded result |
+| --- | --- |
+| Container startup | App, PostgreSQL and Ollama reported healthy |
+| General conversation and calculator example | Correct introductory and arithmetic responses observed |
+| Uploaded PDF retrieval | Retrieved-source display and correct answers to explicitly document-grounded questions |
+| Missing document evidence | Agent abstained for a requested phone number absent from the test document |
+| Restart persistence | Previously uploaded PDF context remained retrievable after app restart |
+| HTTP health endpoint | HTTP 200 observed |
+| External demo access | Successfully tested by the project owner from another device |
+
+Cloud tests were targeted smoke and acceptance checks, not an exhaustive accuracy or load benchmark. Some ambiguous follow-up questions without an explicit PDF reference produced unsupported or incorrect values; explicit document-grounded retests succeeded. This remains a routing and grounding limitation worth investigating.
+
+## Continuous integration and deployment
+
+### GitHub Actions — continuous integration
+
+The [CI workflow](.github/workflows/ci.yml) runs on pushes to `main` and feature branches, pull requests targeting `main`, and manual dispatches. The workflow uses least-privilege repository access for the checkout and separates testing from the Docker build.
+
+1. Prepare Python 3.12, dependencies and a disposable PostgreSQL 18 integration-test service.
+2. Run Pytest with PostgreSQL-dependent tests enabled, check the dependencies and enforce at least 80% backend statement coverage.
+3. Upload test and coverage reports.
+4. Build the Linux amd64 Docker image only after automated tests pass.
+5. Smoke-test the image, including imports, CPU PyTorch and non-root execution.
+6. Authenticate to Docker Hub using repository-configured credentials and publish the commit-derived tag and `latest` only on a successful push to `main`.
+
+Registry authentication uses the repository variable `DOCKERHUB_USERNAME` and the GitHub Actions secret `DOCKERHUB_TOKEN`; the token itself must never be committed. Feature-branch builds validate the code and image without publishing the production `latest` tag.
+
+### Pull-based continuous deployment
+
+```mermaid
+flowchart TD
+    G["GitHub: push to main"] --> TEST["GitHub Actions: tests + coverage gate"]
+    TEST --> BUILD["Build + smoke-test Docker image"]
+    BUILD --> HUB["Docker Hub: latest + commit SHA tag"]
+    TIMER["EC2: systemd timer"] --> CHECK["Pull latest and compare image IDs"]
+    HUB --> CHECK
+    CHECK --> SAME{"Image changed?"}
+    SAME -->|No| SKIP["Keep running container"]
+    SAME -->|Yes| BACKUP["Preserve current image and digest"]
+    BACKUP --> DEPLOY["Recreate app only"]
+    DEPLOY --> HEALTH{"App health check passes?"}
+    HEALTH -->|Yes| PIN["Persist new image digest"]
+    HEALTH -->|No| ROLLBACK["Restore previous image and mark failed candidate"]
+```
+
+The deployment mechanism is implemented in [deploy/](deploy/). The systemd service executes an administrator-installed copy of `deploy.sh` as a one-shot job. Its timer schedules an initial check after boot and subsequent checks approximately five minutes after the preceding job finishes.
+
+The Bash script locks concurrent deployment runs, checks that the current app is healthy and sufficient disk space remains, pulls the configured registry image, compares the current and downloaded image IDs, and skips recreation when they match. When an update is available, it preserves the currently running image for rollback, recreates only the app service, waits for container readiness and checks the HTTP endpoint. On success it persists the new digest in the private Docker environment. On a handled failed deployment check it attempts to recreate the prior image and records the failed digest to avoid immediately retrying it.
+
+PostgreSQL and Ollama remain running during normal app-only updates, and named volumes are retained. A brief app interruption is possible during recreation. This is not a zero-downtime or high-availability deployment.
+
+AWS Systems Manager was verified for manual administration. GitHub-to-AWS OIDC was evaluated but was unavailable under the account's current features, so the project uses pull-based deployment without long-lived AWS access keys in GitHub Actions. Changes to Compose infrastructure or the administrator-installed deployment script require a separate reviewed update; the automatic flow updates the app image, not arbitrary server files.
+
+### Deployment and rollback verification
+
+| Scenario | Result |
+| --- | --- |
+| Feature branch CI | Automated tests and image build succeeded |
+| Main branch CI | Automated tests, build and image publication succeeded |
+| No changed image | Manual service and timer checks completed without recreating the app |
+| New image available | Timer pulled and deployed a new image without manual Compose commands |
+| Health validation | The updated app reported healthy and HTTP 200 |
+| Controlled rollback | A local test copy simulated a failed post-deployment validation; the script restored the prior running image and HTTP health |
+| Post-test recovery | Previous rollback tag restored and automatic timer re-enabled |
+
+The rollback test used a controlled failure, not a deliberately broken public registry image. Recovery from an abrupt process interruption, host failure, storage loss or incompatible database migration has not been established. The current check verifies HTTP service health, not full functional readiness or model correctness.
+
+### Operator reference
+
+The deployment files assume the configured EC2 checkout path, Docker Hub repository and local health URL. Before using them on another host, review these settings, establish the Compose services and private environment, and install reviewed copies of the script and systemd units with appropriate root ownership. The installed service executes `/usr/local/sbin/agentic-chatbot-deploy`; the units reside in `/etc/systemd/system/`. Do not run arbitrary unreviewed deployment scripts as root.
+
+For a new host configured with the same project paths and after reviewing the deployment files, an administrator can install the service and timer from the checked-out repository:
+
+```bash
+bash -n deploy/deploy.sh
+sudo install -o root -g root -m 755 deploy/deploy.sh /usr/local/sbin/agentic-chatbot-deploy
+sudo install -o root -g root -m 644 deploy/agentic-chatbot-deploy.service deploy/agentic-chatbot-deploy.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemd-analyze verify /etc/systemd/system/agentic-chatbot-deploy.service /etc/systemd/system/agentic-chatbot-deploy.timer
+sudo systemctl start agentic-chatbot-deploy.service
+```
+
+Inspect the outcome of the manual check and confirm the running app is healthy before enabling automated deployment:
+
+```bash
+sudo systemctl enable --now agentic-chatbot-deploy.timer
+```
+
+On the configured host, the administrator can inspect the job and timer:
+
+```bash
+sudo systemctl status agentic-chatbot-deploy.timer --no-pager
+sudo systemctl list-timers --all agentic-chatbot-deploy.timer
+sudo journalctl -u agentic-chatbot-deploy.service -n 60 --no-pager
+sudo docker compose --env-file .env.docker ps
+curl -fsS http://127.0.0.1:8501/_stcore/health
+```
+
+The one-shot service normally returns to an inactive state after a successful check. Pause the timer while intentionally testing or changing the deployment mechanism, and re-enable it only after confirming healthy service state.
+
 ## Usage examples
 
 | User request                                                                            | Expected behavior                                                  |
@@ -1016,6 +1260,12 @@ Upload a PDF through the application to create its conversation-specific index. 
 | 11. Dual LLM support            | Added OpenAI alongside the original Ollama mode and retested core workflows.                                               |
 | 12. Conversation UX             | Added titles, rename/delete, activity ordering, PDF attachments, source display and restart recovery.                      |
 | 13. Release preparation         | Final local acceptance tests, dependency pinning, credential review and GitHub documentation.                              |
+| 14. Automated testing | Added unit and integration coverage, an isolated PostgreSQL test database and reproducible validation. |
+| 15. Dockerization | Created a CPU-only non-root image and Compose configuration with persistent storage and service health checks. |
+| 16. Continuous integration | Added GitHub Actions test and coverage gate, Docker smoke tests and Docker Hub publishing on main. |
+| 17. Cloud deployment | Deployed the Compose stack on AWS EC2, verified application behavior and restart persistence. |
+| 18. Continuous deployment | Installed systemd-based image polling, digest pinning and rollback; verified a real update and controlled failure recovery. |
+| 19. Demo access | Tested an on-demand HTTPS demo from another device; AWS CloudFront remains pending account verification. |
 
 Important engineering lessons:
 
@@ -1028,17 +1278,23 @@ Important engineering lessons:
 - Checkpointed evaluation makes expensive model-based experiments recoverable.
 - User-facing streaming and answer verification require balancing responsiveness with evidence checking.
 - Conversation identity, persistent state and document storage must be coordinated to preserve thread isolation.
+- Reproducible tests and image smoke checks provide complementary release gates; HTTP readiness is not equivalent to functional AI readiness.
+- Digest pinning and retaining the previous version make app-only rollback more predictable; a deployment test should deliberately exercise the failure path.
+- A shareable HTTPS URL is not the same as authenticated access or tenant isolation.
 
 ## Security, limitations and future work
 
 ### Security practices in the current project
 
-- Keep API keys and database passwords in `.env`; publish only example configuration.
+- Keep API keys and database passwords in private `.env` or `.env.docker` files; publish only example configuration. Store registry tokens in GitHub Actions secrets, never in source control.
 - Exclude local databases, FAISS data, private documents, cache files and environments from Git.
 - Load tool credentials from environment variables rather than hardcoding them.
 - Use bounded/restricted calculation logic and HTTP timeouts.
 - Use per-thread document storage and a human approval boundary for simulated purchases.
 - Review notebook outputs, evaluation records and Git history for secrets before publishing.
+- Bind the app to host loopback and keep dependency ports on the internal Compose network.
+- Use restricted SSH access, encrypted EBS storage, a non-root app image and reviewed administrator-installed deployment files.
+- Share temporary demo URLs individually, use only disposable non-sensitive test data, and stop the tunnel when not needed. This does not authenticate visitors.
 
 Only load FAISS indexes created by the application or from trusted sources when deserialization is enabled. Treat uploaded document text as untrusted input, including potential prompt injection. A thread ID is not authentication.
 
@@ -1052,14 +1308,20 @@ Only load FAISS indexes created by the application or from trusted sources when 
 - The current embedding pipeline requires Ollama even when using OpenAI generation. Local indexing consumes disk space and initial model loading takes time.
 - PDFs with insufficient extractable text, including scanned/image-only documents, may require OCR or additional processing not evaluated here.
 - Tool results depend on external API access, coverage, rate limits, pricing and data freshness.
-- Local testing is not equivalent to a security audit, multi-user isolation test, load test or verified cloud deployment.
+- Local and targeted cloud acceptance testing are not equivalent to a security audit, multi-user isolation or load test.
+- Ambiguous document follow-ups can still be routed incorrectly and generate unsupported answers; the RAG evaluation and explicit PDF-grounded cloud checks do not guarantee accuracy on every question.
+- A single CPU-based EC2 instance serves model inference and retrieval, and concurrent-user capacity has not been benchmarked.
+- The temporary demo URL is not a durable or authenticated public service; link holders can access shared application state. AWS CloudFront is not yet deployed.
+- App image rollback was tested for a controlled failed validation. Recovery after abrupt termination, storage failure, or incompatible state/schema changes is not guaranteed, and the HTTP health check does not prove end-to-end AI functionality.
 - Sample evaluation outputs may contain book excerpts; review the rights and privacy implications before publishing raw passages or document data. Original copyrighted source PDFs are not intended to be distributed as part of the repository.
 - The project has not established production-grade authentication, authorization, rate limiting, secret rotation workflows, tenant isolation, backups or error-monitoring guarantees.
 
 ### Future work
 
-- Docker-based application deployment, CI/CD automation, cloud hosting and persistent document storage (not yet deployed).
-- Authentication, authorization and multi-user resource isolation before public access.
+- Complete AWS CloudFront account verification and evaluate a durable, appropriately protected HTTPS endpoint.
+- Add functional model, retrieval and dependency health checks, deployment interruption recovery, backup and restore drills, and safe database migration procedures.
+- Monitor CPU, memory, storage and model latency; evaluate resource limits, image retention and deployment observability.
+- Authentication, authorization, rate limiting and per-user resource isolation before unrestricted public or multi-user access.
 - Automated citation validation and a larger held-out benchmark.
 - Wider document format support and OCR.
 - More systematic latency, token usage and cost benchmarking across LLM providers.
@@ -1083,4 +1345,4 @@ The RAG evaluation corpus was derived from _Hands-On Large Language Models_. The
 
 ---
 
-_Built to demonstrate practical AI engineering: orchestration, retrieval, evaluation, verification, tools, persistence and human oversight._
+_Built to demonstrate practical AI engineering: orchestration, retrieval, evaluation, verification, tools, persistence, human oversight, automated testing, containerization and cloud CI/CD._
